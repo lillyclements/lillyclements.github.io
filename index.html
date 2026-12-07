@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lillian Clements</title>
+<meta name="description" content="Lillian Clements, Astronautical Engineering at USC. Propulsion testing, fluid systems, composites and reliability modeling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a personal engineering portfolio, confident and exact
+   IDEA   an engineering drawing set: every project is a sheet with a title block
+   PICTURE the LPL hot-fire, full bleed, name in the dark sky
+   COLOUR white ground, USC cardinal fields, gold accent, warm near-black ink
+   TYPE   Space Grotesk for display and figures, DM Sans for text
+   LAYOUT hero photo full width; stats band; sheets alternate text and figures; stacks under 760px */
+:root{--disp:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;--body:'DM Sans',ui-sans-serif,system-ui,sans-serif;color-scheme:light dark;--bg:light-dark(#ffffff,#121010);--ink:light-dark(#1c1716,#f1ebe8);--mute:light-dark(#625a57,#b3aaa6);--line:light-dark(#e3dcd9,#2f2927);--panel:light-dark(#f7f3f1,#1b1716);--card:#990000;--card2:light-dark(#7a0000,#b3201b);--gold:#ffcc00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.025em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:22px}
+p{margin:0 0 .9em;max-width:68ch}a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ TAB BAR (EDIT: add a tab here and a matching view below) ============ -->
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:8px 14px;padding:0 max(5vw,16px)}
+.nav .me{font-family:var(--disp);font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap;padding:14px 0}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;font-size:14.5px;font-weight:600;padding:0 10px;min-height:52px;display:flex;align-items:center;border-bottom:3px solid transparent;color:var(--mute)}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--card);border-bottom-color:var(--card)}
+:root[data-theme=dark] .tabs a[aria-current=page]{color:#ff7a6e;border-bottom-color:#ff7a6e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs a[aria-current=page]{color:#ff7a6e;border-bottom-color:#ff7a6e}}
+@media(max-width:1520px){.nav .wrap{flex-wrap:wrap;gap:0}.nav .me{padding:12px 0 2px}.tabs{margin-left:0;width:100%}.tabs a{min-height:46px;padding:0 12px}}
+.view[hidden]{display:none}
+</style>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a class="me" href="#home">Lillian Clements</a>
+  <div class="tabs">
+    <a href="#home">Home</a>
+    <a href="#flowmeter">Flowmeter Integration</a>
+    <a href="#monte-carlo">Spacecraft Reliability</a>
+    <a href="#composites">Composites Fellowship</a>
+    <a href="#propulsion-lab">Liquid Propulsion Lab</a>
+    <a href="#ewb">Engineers Without Borders</a>
+  </div>
+</div></nav>
+
+<!-- ================= VIEW: HOME ================= -->
+<div class="view" data-view="home">
+<!-- ============ HERO ============ -->
+<style>
+.hero{position:relative;background:#0d0b0a;color:#fff;overflow:hidden}
+.hero img{width:100%;height:clamp(420px,52vw,620px);object-fit:cover;object-position:60% 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,7,.85) 0%,rgba(8,7,7,.55) 38%,rgba(8,7,7,0) 70%),linear-gradient(0deg,rgba(8,7,7,.5),rgba(8,7,7,0) 25%)}
+.hero .txt{position:absolute;z-index:2;top:0;left:0;right:0;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.hero h1{font-size:clamp(44px,7.4vw,92px);font-family:var(--disp)}
+.hero .role{font-size:clamp(17px,1.8vw,21px);margin-top:14px;max-width:38ch;color:#f3e9e4}
+.hero .role strong{color:var(--gold);font-weight:700}
+.hero .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:4px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.solid{background:var(--gold);color:#1c1716}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero .cap{position:absolute;z-index:2;right:max(5vw,16px);bottom:14px;font-size:13px;color:#e5dad5}
+@media(max-width:600px){.hero img{height:560px;object-position:70% 60%}.hero::after{background:linear-gradient(180deg,rgba(8,7,7,.88) 0%,rgba(8,7,7,.5) 55%,rgba(8,7,7,.2) 75%,rgba(8,7,7,.6) 100%)}}
+</style>
+<header class="hero" id="top">
+  <img src="img/hotfire.jpg" alt="Hot-fire test at the USC Liquid Propulsion Laboratory test site, flame plume against desert mountains at dusk">
+  <div class="txt"><div class="wrap">
+    <h1>Lillian<br>Clements</h1>
+    <p class="role">Astronautical Engineering at USC, seeking <strong>Spring and Fall 2027 co-ops and a Summer 2027 internship</strong>. I work in propulsion testing, fluid systems and hardware integration, from the design review to the test pad.</p>
+    <div class="links">
+      <a class="btn solid" href="#tabs-home">Explore my work</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/lilliangclements">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/lillyclements">GitHub</a>
+    </div>
+  </div></div>
+  <span class="cap">USC Liquid Propulsion Laboratory hot-fire</span>
+</header>
+
+<!-- ============ KEY NUMBERS ============ -->
+<style>
+.stats{background:var(--card);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:26px 32px;padding:34px max(5vw,16px)}
+.stat b{display:block;font-family:var(--disp);font-weight:700;font-size:clamp(34px,4vw,46px);line-height:1;color:var(--gold);white-space:nowrap}
+.stat span{display:block;margin-top:8px;font-size:15px;line-height:1.4;color:#fbe9e6}
+</style>
+<section class="stats" aria-label="Highlights"><div class="wrap">
+  <div class="stat"><b>20+</b><span>high-pressure cold-flow sessions run as Qualified Flow Lead</span></div>
+  <div class="stat"><b>92→94.5%</b><span>modeled mission reliability after my redundancy trade study</span></div>
+  <div class="stat"><b>6,887 lbf</b><span>peak load on our composite beam, 23% over the design goal</span></div>
+  <div class="stat"><b>96</b><span>members in the EWB-USC chapter I co-lead as Co-President</span></div>
+</div></section>
+
+<!-- ============ HOME: TAB CARDS (EDIT: one card per tab) ============ -->
+<style>
+.picks{background:var(--bg)}
+.picks .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 30px;margin-bottom:26px}
+.picks .head p{color:var(--mute);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg);transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.card .pic{aspect-ratio:16/10;background:#fff;overflow:hidden;position:relative}
+.card .pic img{width:100%;height:100%;object-fit:cover}
+.card .pic.contain img{object-fit:contain;padding:8px}
+.card .pic .kind{position:absolute;left:10px;top:10px;background:var(--card);color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:3px}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:21px}
+.card p{font-size:15px;color:var(--mute);margin:0}
+.card .go{margin-top:auto;padding-top:8px;font-weight:700;color:var(--card);font-size:15px}
+.card .pic.tile{background:var(--card);color:#fff;display:grid;place-content:center;text-align:center;gap:4px}
+.tile b{font-family:var(--disp);font-weight:700;font-size:clamp(46px,6vw,64px);line-height:1;color:var(--gold)}
+.tile span{font-size:15px;color:#fbe9e6}
+</style>
+<section class="band picks" id="tabs-home"><div class="wrap">
+  <div class="head"><h2>Pick a project</h2><p>Each card opens its own page. The tabs at the top work from anywhere.</p></div>
+  <div class="cards">
+    <a class="card" href="#flowmeter"><div class="pic contain"><img src="img/pid.jpg" alt="Water Flow Test Stand P&amp;ID"><span class="kind">Project</span></div><div class="body"><h3>Ultrasonic flowmeter integration</h3><p>Led the CDR for real-time flow measurement on LPL's Water Flow Test Stand.</p><span class="go">Open project →</span></div></a>
+    <a class="card" href="#monte-carlo"><div class="pic tile" style="background:#141010"><b style="font-size:clamp(36px,4.4vw,50px)"><span style="color:#8f8480;font-size:inherit;display:inline">92.2%</span> → 94.5%</b><span>mission reliability with one backup</span><span class="kind">Project</span></div><div class="body"><h3>Spacecraft reliability Monte Carlo</h3><p>Python tool that raised modeled mission reliability from 92.2% to 94.5%.</p><span class="go">Open project →</span></div></a>
+    <a class="card" href="#composites"><div class="pic"><img src="img/acdt-test.jpg" alt="Composite beam in a 3-point bending test"><span class="kind">Project</span></div><div class="body"><h3>Composite bridge beams</h3><p>Led a fellowship team to a 6,887 lbf beam, 23% over the design goal.</p><span class="go">Open project →</span></div></a>
+    <a class="card" href="#propulsion-lab"><div class="pic"><img src="img/hotfire.jpg" alt="LPL hot-fire test" style="object-position:62% 50%"><span class="kind">Experience</span></div><div class="body"><h3>USC Liquid Propulsion Lab</h3><p>Qualified Flow Lead on the Water Flow Test Stand and hot-fire Test Conductor.</p><span class="go">Open propulsion lab →</span></div></a>
+    <a class="card" href="#ewb"><div class="pic tile"><b>5</b><span>project sites: LA, Mexico, Guatemala, Bolivia, Uganda</span><span class="kind">Leadership</span></div><div class="body"><h3>Engineers Without Borders</h3><p>Co-President, founder of the Mexico project, Uganda project lead and regional conference organizer.</p><span class="go">Open EWB →</span></div></a>
+    <a class="card" href="#contact"><div class="pic tile" style="background:#1a1514"><b style="font-size:clamp(34px,4vw,44px)">2027</b><span>Spring co-op · Summer internship · Fall co-op</span><span class="kind">Hire me</span></div><div class="body"><h3>Available in 2027</h3><p>Looking for Spring and Fall 2027 co-ops and a Summer 2027 internship in propulsion, test and fluid systems.</p><span class="go">Get in touch →</span></div></a>
+  </div>
+</div></section>
+
+<!-- ============ ABOUT ============ -->
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,5vw,72px);align-items:start}
+.headshot{width:clamp(130px,14vw,170px);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 25%;border-radius:50%;border:5px solid var(--bg);box-shadow:0 0 0 3px var(--card);margin-bottom:22px}
+.about .lead{font-size:clamp(20px,2.2vw,25px);line-height:1.35;font-weight:500;max-width:30ch}
+.edu{border-top:3px solid var(--ink);margin-top:26px;padding-top:14px;font-size:15px}
+.edu div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}
+.edu span:last-child{color:var(--mute);white-space:nowrap}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <div>
+    <img class="headshot" src="img/headshot.jpg" alt="Lillian Clements" width="900" height="900">
+    <h2>Building, testing, and learning fast</h2>
+    <div class="edu">
+      <div><span><b>B.S. Astronautical Engineering</b>, USC Viterbi</span><span>May 2028</span></div>
+      <div><span><b>M.S. Astronautical Engineering</b>, Progressive Degree</span><span>Dec 2028</span></div>
+      <div><span>Study abroad, University of Cape Town</span><span>2025–26</span></div>
+    </div>
+  </div>
+  <div>
+    <p class="lead">I like the whole engineering loop: design it, build it, test it, read the data, and iterate.</p>
+    <p>What first drew me to engineering was helping fundraise for and build an elementary school in Kenya in 2024. Seeing something we built become part of a community made the work feel real. At USC that turned into hands-on work: fabricating composite structures as a sophomore research lead, then joining the Liquid Propulsion Laboratory with no P&amp;ID, DAQ or high-pressure experience and becoming a Qualified Flow Lead within my first semester.</p>
+    <p>Today I run cold-flow tests on the Water Flow Test Stand, serve as a hot-fire Test Conductor, and lead the integration of a new ultrasonic flowmeter. Outside the lab I co-lead Engineers Without Borders at USC as Co-President.</p>
+    <p style="color:var(--mute);font-size:15px">Relevant coursework: Mechoptronics Laboratory, Rocket Propulsion, Thermodynamics, Computational Methods, Statics, ODEs.</p>
+  </div>
+</div></section>
+
+<!-- ============ SKILLS ============ -->
+<style>
+.skills .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(20px,4vw,56px)}
+.skills dl{margin:0;display:grid;gap:22px}
+.skills dt{font-weight:700;margin-bottom:8px}
+.skills dd{margin:0}
+@media(max-width:760px){.skills .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band skills" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <dl>
+    <div><dt>Propulsion and testing</dt><dd><ul class="tags"><li>Test stand operations</li><li>Hot-fire testing</li><li>DAQ</li><li>P&amp;IDs</li><li>Instrumentation</li><li>Pneumatics</li><li>Hardware integration</li><li>Swaged tubing</li><li>Leak checks</li><li>C<sub>v</sub> analysis</li></ul></dd></div>
+    <div><dt>Software and analysis</dt><dd><ul class="tags"><li>Python</li><li>MATLAB</li><li>NumPy</li><li>Matplotlib</li><li>Git</li><li>Reliability modeling</li><li>Numerical analysis</li><li>Uncertainty analysis</li></ul></dd></div>
+    <div><dt>Design and manufacturing</dt><dd><ul class="tags"><li>Autodesk Fusion (CAD)</li><li>FEA</li><li>3D printing</li><li>Machining</li><li>Composite layup</li><li>Vacuum infusion</li></ul></dd></div>
+  </dl>
+</div></section>
+
+</div><!-- end home view -->
+
+<!-- ============ PROJECT PAGES (shared styles) ============ -->
+<style>
+.journey{margin:0 0 40px;background:var(--panel);border-radius:10px;padding:22px clamp(18px,3vw,30px) 24px}
+.journey h3{font-size:19px;margin:0 0 4px}
+.journey ol{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;position:relative}
+.journey ol::before{content:"";position:absolute;left:8px;right:8px;top:8px;height:3px;background:var(--line)}
+.journey li{position:relative;padding-top:28px;margin:0;font-size:14.5px;line-height:1.4;color:var(--mute)}
+.journey li::before{content:"";position:absolute;top:0;left:0;width:19px;height:19px;border-radius:50%;background:var(--bg);border:3px solid var(--mute);box-sizing:border-box}
+.journey li.done::before{background:var(--card);border-color:var(--card)}
+.journey li.now::before{background:var(--gold);border-color:var(--card);width:23px;height:23px;top:-2px;left:-2px}
+.journey li.next::before{border-style:dashed}
+.journey li b{display:block;font-family:var(--disp);font-size:15px;color:var(--card);margin-bottom:2px}
+.journey li strong{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px;font-weight:600}
+@media(max-width:760px){.journey ol{grid-auto-flow:row;grid-auto-columns:auto;padding-left:34px;gap:18px}.journey ol::before{left:9px;right:auto;top:6px;bottom:6px;width:3px;height:auto}.journey li{padding-top:0}.journey li::before{left:-34px;top:1px}.journey li.now::before{left:-36px;top:-1px}}
+.projhead{background:var(--panel);border-top:1px solid var(--line)}
+.projhead .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px}
+.projhead p{color:var(--mute);margin:0;max-width:52ch}
+.sheet{border-top:0}
+.pagepic{position:relative;background:#0d0b0a;color:#fff;overflow:hidden}
+.pagepic img{width:100%;height:clamp(240px,34vw,420px);object-fit:cover}
+.pagepic.light{background:#fff}.pagepic.light img{object-fit:contain;padding:12px 0}
+.pagepic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,7,.92) 0%,rgba(8,7,7,.7) 45%,rgba(8,7,7,.15) 100%)}
+.pagepic.light::after{background:linear-gradient(90deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.85) 45%,rgba(255,255,255,0) 80%)}
+.pagepic.light h1{color:#1c1716}
+.pagepic.plain::after{display:none}
+.sheet h3{margin:0 0 8px}
+.pagepic .t{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:20px max(5vw,16px)}
+.pagepic .t span{display:inline-block;background:var(--card);color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:3px;margin-bottom:10px}
+.pagepic h1{font-size:clamp(28px,4.2vw,48px);max-width:20ch;color:#fff}
+.nextprev{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:40px;padding-top:18px}
+.nextprev a{font-weight:700;color:var(--card);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));border:2px solid var(--ink);margin:18px 0 28px;font-size:14px}
+.tb div{padding:8px 12px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:0 -1px -1px 0}
+.tb small{display:block;font-size:13px;color:var(--mute)}
+.tb strong{font-weight:600;overflow-wrap:anywhere}
+.sheet .num{font-family:var(--disp);font-weight:700;color:var(--card);font-size:15px;display:block;margin-bottom:8px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.sheet ul{padding-left:20px;margin:0 0 1em}.sheet li{margin-bottom:6px;max-width:66ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:3px 9px;font-size:13.5px;margin:0}
+figure{margin:0}
+figure button{all:unset;cursor:zoom-in;display:block;border:1px solid var(--line);background:#fff;border-radius:4px;overflow:hidden}
+figure button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+figure img{width:100%;height:100%;object-fit:contain}
+figcaption{font-size:13.5px;color:var(--mute);margin-top:7px;line-height:1.4}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:30px}
+.gallery figure button{aspect-ratio:16/10}
+.callout{border-left:4px solid var(--gold);background:var(--panel);padding:14px 18px;margin:18px 0;border-radius:0 4px 4px 0}
+.callout p{margin:0}
+.meter{margin:14px 0 4px}
+.meter .row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.meter .bar{height:22px;background:var(--line);border-radius:2px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--mute)}
+.meter .bar i.hi{background:var(--card)}
+.meter .v{font-weight:700;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+tr.pick td{background:color-mix(in srgb,var(--gold) 22%,transparent);font-weight:600}
+td.n{white-space:nowrap}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 18px;padding:0;list-style:none}
+.chain li{background:var(--card);color:#fff;padding:6px 12px;border-radius:3px;font-size:14px;margin:0;font-weight:600}
+.chain li+li::before{content:"→";color:var(--mute);margin:0 8px 0 -4px;font-weight:400}
+.chain li+li{position:relative}
+</style>
+
+
+<!-- ================= VIEW: FLOWMETER ================= -->
+<div class="view" data-view="flowmeter" hidden>
+<header class="photohero dense">
+  <img src="img/gui.jpg" alt="Water Flow Test Stand mission control GUI" style="object-position:50% 40%">
+  <div class="t"><div class="wrap">
+    <span class="chip">Project · USC Liquid Propulsion Lab · CDR Nov 20, 2026</span>
+    <h1>Ultrasonic flowmeter integration for the Water Flow Test Stand</h1>
+    <div class="huge" style="font-size:clamp(48px,8vw,104px)">±100%<small style="color:#c9bcb7;margin:0 .25em">→</small>±5%</div>
+    <p>Per-run flow uncertainty today, and the target with a real-time flowmeter.</p>
+  </div></div>
+</header>
+<article class="band sheet"><div class="wrap">
+  <div class="tb" style="margin-top:0">
+    <div><small>Organization</small><strong>USC Liquid Propulsion Lab</strong></div>
+    <div><small>My role</small><strong>Integration lead</strong></div>
+    <div><small>Status</small><strong>CDR complete (Nov 20, 2026), integration ongoing</strong></div>
+    <div><small>Dates</small><strong>Oct 2026 – present</strong></div>
+  </div>
+  <div class="kpis">
+    <div><b>835</b><span>past flows I checked to size the meter's range</span></div>
+    <div><b>&lt; 0.25 s</b><span>response time, vs. 1–5 s for the rejected sensor</span></div>
+    <div><b>1.6×</b><span>pressure margin over the 900 psig MEOP (2.4× to burst)</span></div>
+    <div><b>$840</b><span>total hardware cost, sensor plus 316 SS fittings</span></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>The problem</h3>
+      <p>The Water Flow Test Stand pushes water through a test article with regulated nitrogen and measures flow coefficient (C<sub>v</sub>). Flow rate was derived from load cells, which only give the total mass change. Because tank pressure drops during a run (we observed about 100 psi of drop over a 5-second flow), the flow rate changes and an averaged C<sub>v</sub> hides that transient behavior.</p>
+      <h3>What I did</h3>
+      <ul>
+        <li>Led a multidisciplinary team through the critical design review, covering mechanical fixtures, electrical compliance and software interfaces.</li>
+        <li>Designed pressure-rated 316 stainless plumbing with the required 5×DN upstream and 1×DN downstream straight runs, and built the bill of materials.</li>
+        <li>Wrote the concept of operations and the MATLAB/Python analysis plan for time-resolved flow and a live C<sub>v</sub> plot.</li>
+        <li>Planned leak checks and a calibration test against an independent scale at five pressures, three repeats each.</li>
+      </ul>
+      <ul class="tags"><li>P&amp;ID</li><li>316 SS plumbing</li><li>4–20 mA / NI 9205 DAQ</li><li>Python</li><li>MATLAB</li><li>Uncertainty analysis</li></ul>
+    </div>
+    <div>
+      <h3>Choosing the sensor</h3>
+      <p>Our first picks failed key requirements: one had a 1–5 s response time, another too low a pressure rating. We re-ran the trade study against a response-time target under 0.25 s and a 900 psig max operating pressure.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Sensor</th><th>Pressure rating</th><th>Response</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>ProSense FTS100 (thermal)</td><td class="n">725 psi</td><td class="n">0.8 s</td><td class="n">$308</td></tr>
+          <tr><td>Wenglor weFlux2</td><td class="n">1,450 psi</td><td class="n">1–5 s</td><td class="n">$300</td></tr>
+          <tr class="pick"><td>ifm SU8621 (ultrasonic), selected</td><td class="n">1,450 psi</td><td class="n">&lt; 0.25 s</td><td class="n">$643</td></tr>
+          <tr><td>Metal venturi + DP transmitter</td><td class="n">1,500 psi</td><td class="n">set by DP</td><td class="n">~$3,000</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:15px">The SU8621 has no moving parts, a 1.6× margin over our 900 psig MEOP (2.4× to burst), and its range covers the higher-flow articles we expect. I checked that range against 835 past flows: none exceeded its 63.4 GPM maximum.</p>
+      <h3 style="margin-top:20px">Measurement goal</h3>
+      <div class="meter" aria-label="Flow-rate uncertainty per run">
+        <div class="row"><span>Load cells today</span><span class="bar"><i style="width:100%"></i></span><span class="v">~±100%</span></div>
+        <div class="row"><span>Flowmeter target</span><span class="bar"><i class="hi" style="width:5%"></i></span><span class="v">±5%</span></div>
+      </div>
+      <figcaption>Per-run flow uncertainty from the three most recent load-cell flows ranged from 36% to 189%. The calibration goal is at most ±5% per flow.</figcaption>
+    </div>
+  </div>
+  <div class="gallery">
+    <figure><button data-full="img/pid.jpg" aria-label="Enlarge P&amp;ID"><img src="img/pid.jpg" alt="Water Flow Test Stand piping and instrumentation diagram"></button><figcaption>Updated WFTS P&amp;ID with the flowmeter placed between PBV-402 and the test article.</figcaption></figure>
+    <figure><button data-full="img/wiring.jpg" aria-label="Enlarge wiring diagram"><img src="img/wiring.jpg" alt="Wiring diagram from the SU8621 to the WFTS DAQ box"></button><figcaption>4–20 mA output through a new 250 Ω shunt gives 1–5 V to the existing NI 9205, so the DAQ box needs no rework.</figcaption></figure>
+    <figure><button data-full="img/gui.jpg" aria-label="Enlarge GUI"><img src="img/gui.jpg" alt="Redesigned WFTS mission control GUI"></button><figcaption>Proposed GUI update with key sensor readings and a live C<sub>v</sub> readout.</figcaption></figure>
+    <figure><button data-full="img/gpm-study.jpg" aria-label="Enlarge flow study chart"><img src="img/gpm-study.jpg" alt="Chart of flow magnitudes across past test runs"></button><figcaption>Flow magnitudes from past runs, used to size the meter's range.</figcaption></figure>
+  </div>
+  <div class="nextprev"><a href="#home">← Home</a><a href="#monte-carlo">Spacecraft Reliability →</a></div>
+</div></article>
+</div>
+
+<!-- ================= VIEW: MONTE CARLO ================= -->
+<div class="view" data-view="monte-carlo" hidden>
+<style>
+.bigres{background:#141010;color:#f3ece9}
+.bigres .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.bigres .wrap{grid-template-columns:minmax(0,1fr)}}
+.bigres .chip{display:inline-block;background:var(--card);color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:3px;margin-bottom:12px}
+.bigres h1{font-size:clamp(28px,3.6vw,42px);color:#fff;max-width:20ch}
+.jump{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin:22px 0 6px}
+.jump b{font-family:var(--disp);font-weight:700;line-height:.9;font-size:clamp(56px,9vw,112px);letter-spacing:-.03em;white-space:nowrap}
+.jump .from{color:#8f8480}.jump .to{color:var(--gold)}
+.jump .arr{font-size:clamp(34px,5vw,60px);color:#c9bcb7}
+.bigres .sub{font-size:17px;color:#e8deda;max-width:42ch;margin:0}
+.bigres .sub strong{color:#fff}
+.dots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.dots .p{background:#1f1918;border:1px solid #3a302e;border-radius:6px;padding:14px}
+.dots .p h4{margin:0 0 8px;font-size:15px;font-weight:600;color:#e8deda}
+.dots .p h4 b{color:#ff6b5e;font-size:20px;font-family:var(--disp)}
+.dots svg{width:100%;height:auto;display:block}
+.dots .key{font-size:13px;color:#c9bcb7;grid-column:1/-1;margin:0}
+@media(max-width:520px){.dots{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0;border-block:2px solid var(--ink);margin:6px 0 34px}
+.kpis div{padding:16px 18px 14px;border-right:1px solid var(--line)}
+.kpis div:last-child{border-right:0}
+.kpis b{display:block;font-family:var(--disp);font-weight:700;font-size:clamp(28px,3.2vw,38px);line-height:1;color:var(--card);white-space:nowrap}
+:root[data-theme=dark] .kpis b{color:#ff7a6e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kpis b{color:#ff7a6e}}
+.kpis span{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
+.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;counter-reset:s}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0;counter-increment:s;font-size:15px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--card);color:#fff;font-weight:700;margin-bottom:10px}
+.steps li b{display:block;margin-bottom:4px;font-size:16px}
+.hbars .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.6em;gap:10px;align-items:center;margin:9px 0;font-size:14.5px}
+.hbars .bar{height:26px;background:var(--line);border-radius:2px;overflow:hidden}
+.hbars .bar i{display:block;height:100%;background:color-mix(in srgb,var(--ink) 35%,var(--bg))}
+.hbars .row.best .bar i{background:var(--card)}
+.hbars .row.best{font-weight:700}
+.hbars .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sec{margin-top:48px}
+.sec>h2{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
+.sec>.intro{color:var(--mute);margin-bottom:18px}
+.ok{color:#1d7a3a;font-weight:700;white-space:nowrap}
+:root[data-theme=dark] .ok{color:#6fd18f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ok{color:#6fd18f}}
+</style>
+<header class="band bigres"><div class="wrap">
+  <div>
+    <span class="chip">Project · ASTE 404 · Python</span>
+    <h1>Spacecraft reliability Monte Carlo tool</h1>
+    <div class="jump" aria-label="Mission reliability rose from 92.2 percent to 94.5 percent">
+      <b class="from">92.2%</b><span class="arr">→</span><b class="to">94.5%</b>
+    </div>
+    <p class="sub">Modeled mission reliability, before and after <strong>one backup on the riskiest subsystem</strong>. That's +2.31 percentage points, and 30% fewer failed missions.</p>
+  </div>
+  <div class="dots" id="mcdots">
+    <div class="p"><h4><b>78</b> of 1,000 missions fail</h4><svg id="d0" viewBox="0 0 400 250" role="img" aria-label="Grid of 1,000 missions, 78 failed"></svg><div style="font-size:13px;color:#c9bcb7;margin-top:6px">No redundancy</div></div>
+    <div class="p"><h4><b>55</b> of 1,000 missions fail</h4><svg id="d1" viewBox="0 0 400 250" role="img" aria-label="Grid of 1,000 missions, 55 failed"></svg><div style="font-size:13px;color:#c9bcb7;margin-top:6px">Backup on subsystem 5</div></div>
+    <p class="key">Each dot is one simulated mission. Red dots failed. Counts come from the analytical reliabilities (92.24% and 94.55%).</p>
+  </div>
+</div></header>
+
+<article class="band sheet"><div class="wrap">
+  <div class="tb" style="margin-top:0">
+    <div><small>Course</small><strong>ASTE 404, Computational Programming &amp; Numerical Analysis</strong></div>
+    <div><small>My role</small><strong>Sole developer: formulation, code, verification</strong></div>
+    <div><small>Status</small><strong>Released Dec 2025, extended Oct 2026</strong></div>
+    <div><small>Code and full write-up</small><strong><a href="https://github.com/lillyclements/spacecraft-reliability">github.com/lillyclements/spacecraft-reliability</a></strong></div>
+  </div>
+
+  <div class="kpis">
+    <div><b>92.24%</b><span>baseline mission reliability, 5 subsystems in series</span></div>
+    <div><b>+2.31 pts</b><span>gain from one backup on subsystem 5 (p = 0.025)</span></div>
+    <div><b>−0.498</b><span>fitted error slope vs. theory −0.5 (±0.010)</span></div>
+    <div><b>12×</b><span>higher failure risk for full duplication once 20% of failures are common-cause</span></div>
+  </div>
+
+  <div class="journey"><h3>Timeline</h3><ol><li class="done"><b>Dec 6, 2025</b><strong>Project scoped</strong>ASTE 404 final project: Monte Carlo for spacecraft reliability.</li><li class="done"><b>Dec 12–14</b><strong>Core tool built</strong>Simulation, analytical checks, convergence, redundancy and CLI.</li><li class="done"><b>Dec 15, 2025</b><strong>Report submitted</strong>Verification passed; released to professors and classmates.</li><li class="now"><b>Oct 10, 2026</b><strong>Extended</strong>Repeated-run convergence study, common-cause model, corrected baseline.</li></ol></div>
+
+  <div class="cols">
+    <div>
+      <h3>The question</h3>
+      <p>A spacecraft with five subsystems only succeeds if all five work. Each one is 97.5–99% reliable on its own, but those small risks compound, and the whole mission drops to about 92%. So how likely is the mission to succeed, and where is a backup worth its mass and cost?</p>
+      <h3 style="margin-top:18px">Why Monte Carlo</h3>
+      <p>For independent failures a closed form exists, which made it the perfect check. But closed forms break down for correlated failures, time-varying rates and more complex logic. A simulation keeps working there, so I built it and verified it against the math everywhere the math exists.</p>
+    </div>
+    <div>
+      <h3>How it works</h3>
+      <ol class="steps">
+        <li><b>Draw</b>For every subsystem in a trial, draw a random number between 0 and 1.</li>
+        <li><b>Check</b>If the draw is below that subsystem's failure probability, it fails.</li>
+        <li><b>Score</b>The mission succeeds only if every subsystem (or its backup) survives.</li>
+        <li><b>Repeat</b>Run 100,000+ trials. The success fraction is the reliability.</li>
+      </ol>
+    </div>
+  </div>
+
+  <section class="sec">
+    <h2>Where a backup helps most</h2>
+    <p class="intro">Gain in mission reliability from adding one backup to each subsystem. A backup on subsystem i adds exactly R·p<sub>i</sub>, so the riskiest one always wins.</p>
+    <div class="cols">
+      <div class="hbars" aria-label="Reliability gain by subsystem">
+        <div class="row"><span>Sub 1 · p .010</span><span class="bar"><i style="width:39.8%"></i></span><span class="v">+0.92</span></div>
+        <div class="row"><span>Sub 2 · p .020</span><span class="bar"><i style="width:79.7%"></i></span><span class="v">+1.84</span></div>
+        <div class="row"><span>Sub 3 · p .015</span><span class="bar"><i style="width:59.7%"></i></span><span class="v">+1.38</span></div>
+        <div class="row"><span>Sub 4 · p .010</span><span class="bar"><i style="width:39.8%"></i></span><span class="v">+0.92</span></div>
+        <div class="row best"><span>Sub 5 · p .025</span><span class="bar"><i style="width:100%"></i></span><span class="v">+2.31</span></div>
+        <figcaption>Percentage points, analytical values. Simulated gains agree within about ±0.12 points at N = 100,000.</figcaption>
+      </div>
+      <figure><button data-full="img/mc-trade.jpg" aria-label="Enlarge trade study plot"><img src="img/mc-trade.jpg" alt="Redundancy trade study plots from the simulation"></button><figcaption>The simulation's own trade study output.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>When backups fail together</h2>
+    <p class="intro">Real backups can share a failure: a radiation event, a power-bus fault, the same software bug. I added a beta-factor model where a fraction β of each failure takes out every copy at once.</p>
+    <div class="cols">
+      <div>
+        <div class="tbl"><table>
+          <thead><tr><th>Common-cause fraction β</th><th>Gain, backup on sub 5</th><th>All subsystems duplicated</th></tr></thead>
+          <tbody>
+            <tr><td>0 (independent)</td><td class="n">+2.31 pts</td><td class="n">99.86%</td></tr>
+            <tr><td>0.10</td><td class="n">+2.08 pts</td><td class="n">99.09%</td></tr>
+            <tr class="pick"><td>0.20</td><td class="n">+1.85 pts</td><td class="n">98.32%</td></tr>
+          </tbody>
+        </table></div>
+        <div class="callout"><p><b>Takeaway:</b> full duplication looks like 99.86% on paper, but with 20% common-cause failures the chance of losing the mission rises from 0.14% to 1.68%. Independence between backups has to be justified, not assumed.</p></div>
+      </div>
+      <figure><button data-full="img/mc-commoncause.jpg" aria-label="Enlarge common-cause plot"><img src="img/mc-commoncause.jpg" alt="Common-cause failure study plots"></button><figcaption>Every subsystem's backup is worth less as β grows. Simulated points sit on the analytical line.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>How I know it's right</h2>
+    <p class="intro">Six independent checks, all passed.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Check</th><th>Method</th><th>Result</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Analytical comparison</td><td>200 repeated runs vs. closed form</td><td>RMS error within 10% of theory at every N</td><td class="ok">Pass</td></tr>
+        <tr><td>Convergence rate</td><td>Log-log fit, 200 runs per N</td><td>Slope −0.498 ± 0.010 (theory −0.5)</td><td class="ok">Pass</td></tr>
+        <tr><td>Statistical spread</td><td>50 independent runs</td><td>Std ratio 1.01; 48 of 50 inside the 95% band</td><td class="ok">Pass</td></tr>
+        <tr><td>Edge cases</td><td>Perfect, failed, single, high-reliability, redundant</td><td>5 of 5 match</td><td class="ok">Pass</td></tr>
+        <tr><td>Redundancy model</td><td>Analytical formula</td><td>Matches simulation</td><td class="ok">Pass</td></tr>
+        <tr><td>Common-cause model</td><td>β = 0, 0.1, 0.3, 1 vs. closed form</td><td>All within 2 standard errors</td><td class="ok">Pass</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><p><b>A bug I caught myself:</b> my first convergence plot used one run per sample size and showed a 325× error drop where theory predicts about 70×. One run's error is itself random, so I reworked it to average 200 runs per N, which gave the clean −0.498 slope. During that review I also found and corrected an analytical baseline (0.921951 → 0.922438).</p></div>
+    <div class="gallery">
+      <figure><button data-full="img/mc-convergence-rms.jpg" aria-label="Enlarge convergence plot"><img src="img/mc-convergence-rms.jpg" alt="RMS error versus sample size on log-log axes"></button><figcaption>Repeated-run convergence: error follows 1/√N.</figcaption></figure>
+      <figure><button data-full="img/mc-variance.jpg" aria-label="Enlarge variance plot"><img src="img/mc-variance.jpg" alt="Histogram and run-by-run scatter of Monte Carlo estimates"></button><figcaption>Spread of 50 runs matches the theoretical normal curve.</figcaption></figure>
+      <figure><button data-full="img/convergence.jpg" aria-label="Enlarge original convergence plot"><img src="img/convergence.jpg" alt="Original single-run convergence study"></button><figcaption>The original single-run study, kept to show why it was replaced.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="cols">
+      <div>
+        <h3>Built like a real tool</h3>
+        <ul>
+          <li>Command-line interface: custom failure rates, sample counts, redundancy levels and run modes.</li>
+          <li>Vectorized NumPy version runs the full 200-repeat convergence study in about a second.</li>
+          <li>Documented assumptions, docstrings, a full report and commit-by-commit history on GitHub.</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>NumPy</li><li>Matplotlib</li><li>argparse CLI</li><li>Monte Carlo</li><li>Statistics</li><li>Git</li></ul>
+      </div>
+      <div>
+        <h3>Assumptions and what's next</h3>
+        <ul>
+          <li>The base model assumes independent failures, constant rates, work-or-fail states and perfect switching to backups.</li>
+          <li>Next: Weibull aging, cost and mass trade-offs, and importance sampling or quasi-Monte Carlo for systems above 99.9%.</li>
+        </ul>
+        <p><a class="btn solid" style="margin-top:6px" href="https://github.com/lillyclements/spacecraft-reliability">Read the full write-up on GitHub</a></p>
+      </div>
+    </div>
+  </section>
+  <div class="nextprev"><a href="#flowmeter">← Flowmeter Integration</a><a href="#composites">Composites Fellowship →</a></div>
+</div></article>
+</div>
+
+<!-- ================= VIEW: COMPOSITES ================= -->
+<div class="view" data-view="composites" hidden>
+<style>
+.photohero{position:relative;background:#0d0b0a;color:#fff;overflow:hidden}
+.photohero img{width:100%;height:clamp(380px,46vw,560px);object-fit:cover;object-position:50% 45%}
+.photohero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,7,.9) 0%,rgba(8,7,7,.7) 40%,rgba(8,7,7,.1) 75%)}
+.photohero.dense::after{background:linear-gradient(90deg,rgba(8,7,7,.95) 0%,rgba(8,7,7,.88) 55%,rgba(8,7,7,.35) 90%)}
+.photohero .t{position:absolute;inset:0;z-index:2;display:flex;align-items:center;padding:0 max(5vw,16px)}
+.photohero .t .wrap{width:100%}
+.photohero .chip{display:inline-block;background:var(--card);color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:3px;margin-bottom:12px}
+.photohero h1{font-size:clamp(26px,3.4vw,40px);color:#fff;max-width:20ch}
+.photohero .huge{font-family:var(--disp);font-weight:700;line-height:.9;font-size:clamp(60px,10vw,128px);letter-spacing:-.03em;color:var(--gold);margin:18px 0 6px;white-space:nowrap}
+.photohero .huge small{font-size:.38em;margin-left:.15em;color:#fff}
+.photohero p{color:#eee2dd;max-width:36ch;font-size:17px;margin:0}
+.proc{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:980px){.proc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.proc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.proc li{margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.proc .im{aspect-ratio:4/3;background:#ddd;overflow:hidden}
+.proc .im img{width:100%;height:100%;object-fit:cover}
+.proc .im.cure{display:flex;align-items:center;justify-content:center;gap:14px;background:linear-gradient(160deg,#b3110b,#6e0000);color:#fbe9e6}
+.proc .im.cure svg{width:30px;height:60px;flex:none}
+.proc .im.cure b{display:block;font-family:var(--disp);font-size:clamp(26px,2.6vw,34px);line-height:1;color:var(--gold)}
+.proc .im.cure span{display:block;font-size:15px;font-weight:600;margin-top:6px}
+.proc .im.txt{display:grid;place-items:center;background:var(--card);color:var(--gold);font-family:var(--disp);font-weight:700;font-size:clamp(26px,3vw,34px);text-align:center;line-height:1}
+.proc .im.txt small{display:block;color:#fbe9e6;font-size:14px;font-weight:600;font-family:var(--body);margin-top:6px}
+.proc .c{padding:10px 12px 12px;font-size:14px;line-height:1.4}
+.proc .c b{display:block;font-size:15px;margin-bottom:2px}
+.proc .c i{font-style:normal;color:var(--card);font-weight:700;margin-right:4px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+.vs .d{border:1px solid var(--line);border-top:5px solid var(--mute);border-radius:0 0 6px 6px;padding:16px 18px}
+.vs .d.win{border-top-color:var(--card)}
+.vs .d .n{font-family:var(--disp);font-weight:700;font-size:clamp(34px,4vw,46px);line-height:1;white-space:nowrap}
+.vs .d.win .n{color:var(--card)}
+.vs .d .lbl{font-size:14px;color:var(--mute);margin:4px 0 10px}
+.vs .d p{font-size:15px;margin:0}
+.orient{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.orient div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;text-align:center;font-size:14px}
+.orient svg{width:56px;height:56px;display:block;margin:0 auto 6px}
+.fea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:600px){.fea{grid-template-columns:minmax(0,1fr)}}
+.fea figure button{aspect-ratio:16/10}
+.strip figure button{aspect-ratio:auto}
+</style>
+<header class="photohero">
+  <img src="img/acdt-test.jpg" alt="Tapered glass-fiber beam in a 3-point bending test frame">
+  <div class="t"><div class="wrap">
+    <span class="chip">Project · CURVE Fellowship · Advanced Composites Design Team</span>
+    <h1>Lightweight composite beams for the SAMPE bridge competition</h1>
+    <div class="huge">6,887<small>lbf</small></div>
+    <p>Peak load on our tapered glass-fiber beam. The design goal was 5,600 lbf.</p>
+  </div></div>
+</header>
+
+<article class="band sheet"><div class="wrap">
+  <div class="tb" style="margin-top:0">
+    <div><small>Program</small><strong>CURVE Fellowship (paid), USC Viterbi</strong></div>
+    <div><small>My role</small><strong>Research team lead, 4 members; hands-on fabrication</strong></div>
+    <div><small>Result</small><strong>6,887 lbf, 23% over goal (May 2025)</strong></div>
+    <div><small>Dates</small><strong>Aug 2024 – Dec 2025</strong></div>
+  </div>
+
+  <div class="kpis">
+    <div><b>+23%</b><span>above the 5,600 lbf glass-fiber design load</span></div>
+    <div><b>2.2×</b><span>more load per gram than our arched design (5.77 vs. 2.64 lbf/g)</span></div>
+    <div><b>12 h</b><span>post-cure at 105 °F before demolding</span></div>
+    <div><b>4</b><span>researchers I led and mentored as a sophomore</span></div>
+  </div>
+
+  <div class="journey"><h3>Timeline</h3><ol><li class="done"><b>Aug 2024</b><strong>Joined CURVE</strong>Paid research fellowship on the Advanced Composites Design Team.</li><li class="done"><b>Spring 2025</b><strong>Built and tested</strong>Tapered and arched glass-fiber beams through infusion and 3-point bending.</li><li class="done"><b>May 2025</b><strong>SAMPE competition</strong>Tapered beam hits 6,887 lbf, 23% over goal.</li><li class="done"><b>Aug 2025</b><strong>Research team lead</strong>Led and mentored a team of four as a sophomore.</li><li class="now"><b>Dec 2025</b><strong>Fellowship complete</strong>Lessons on layup and infusion carried into the next designs.</li></ol></div>
+
+  <div class="cols">
+    <div>
+      <h3>The goal</h3>
+      <p>Composites carry far more load per pound than metals, which is why aircraft and spacecraft rely on them. For the SAMPE Student Bridge Contest, our job was to make square beams that hit a design load at the lowest possible weight: 5,600 lbf for glass fiber and 7,200 lbf for carbon fiber.</p>
+      <p>Building on the previous year, we used a hybrid layup of unidirectional and woven carbon fiber and tried two new geometries: an <b>arched</b> beam to spread stress along its length, and a <b>tapered</b> beam to reinforce the high-stress zones at the supports and loading point.</p>
+    </div>
+    <div>
+      <h3>What I did</h3>
+      <ul>
+        <li>Joined the paid fellowship and, as a sophomore, became research team lead for four students.</li>
+        <li>Did the fabrication by hand: cutting fabric, building foam mandrels, layup, vacuum bagging, resin infusion, curing and core removal.</li>
+        <li>Reviewed FEA results with PhD researchers to find stress concentrations and failure regions before building.</li>
+        <li>Ran structural tests and fed the failures back into the next design.</li>
+      </ul>
+      <h3 style="margin-top:14px">Why fiber angle matters</h3>
+      <div class="orient" aria-label="Fiber orientations">
+        <div><svg viewBox="0 0 56 56"><g stroke="currentColor" stroke-width="3"><line x1="6" y1="14" x2="50" y2="14"/><line x1="6" y1="24" x2="50" y2="24"/><line x1="6" y1="34" x2="50" y2="34"/><line x1="6" y1="44" x2="50" y2="44"/></g></svg><b>0°</b><br>carries bending along the beam</div>
+        <div><svg viewBox="0 0 56 56"><g stroke="currentColor" stroke-width="3"><line x1="14" y1="6" x2="14" y2="50"/><line x1="24" y1="6" x2="24" y2="50"/><line x1="34" y1="6" x2="34" y2="50"/><line x1="44" y1="6" x2="44" y2="50"/></g></svg><b>90°</b><br>resists transverse loads</div>
+        <div><svg viewBox="0 0 56 56"><g stroke="currentColor" stroke-width="2.5"><line x1="6" y1="50" x2="50" y2="6"/><line x1="6" y1="34" x2="34" y2="6"/><line x1="22" y1="50" x2="50" y2="22"/><line x1="6" y1="6" x2="50" y2="50" stroke="var(--card)"/><line x1="6" y1="22" x2="34" y2="50" stroke="var(--card)"/><line x1="22" y1="6" x2="50" y2="34" stroke="var(--card)"/></g></svg><b>±45°</b><br>handles shear and torsion</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <h2>From fabric to failure</h2>
+    <p class="intro">Every beam went through the same five steps.</p>
+    <ol class="proc">
+      <li><div class="im"><img src="img/acdt-layup.jpg" alt="Hand layup of glass-fiber fabric on a tapered foam mold" style="object-position:50% 40%"></div><div class="c"><b><i>1</i>Hand layup</b>Pre-cut fabric laid on a foam mold, ply by ply, for the right orientation and thickness.</div></li>
+      <li><div class="im"><img src="img/acdt-infusion.jpg" alt="Beam under vacuum bag during resin infusion"></div><div class="c"><b><i>2</i>Vacuum infusion</b>Vacuum pulls resin evenly through the plies for a strong bond and fewer voids.</div></li>
+      <li><div class="im cure" aria-label="105 degrees Fahrenheit for 12 hours"><svg viewBox="0 0 40 80" aria-hidden="true"><rect x="13" y="4" width="14" height="52" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="64" r="11" fill="var(--gold)"/><rect x="17.5" y="22" width="5" height="40" rx="2.5" fill="var(--gold)"/></svg><div><b>105 °F</b><span>× 12 hours</span></div></div><div class="c"><b><i>3</i>Post-cure</b>Heat develops the resin's full properties.</div></li>
+      <li><div class="im"><img src="img/acdt-before.jpg" alt="Finished tapered glass-fiber beam before testing"></div><div class="c"><b><i>4</i>Demold</b>The foam core is dissolved with acetone, which the cured resin resists.</div></li>
+      <li><div class="im"><img src="img/acdt-test.jpg" alt="Beam in a 3-point bending test"></div><div class="c"><b><i>5</i>3-point bend test</b>Load until failure to find the ultimate capacity.</div></li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <h2>Designed in simulation first</h2>
+    <p class="intro">We modeled the beam in CAD, built a virtual layup, and used FEA with the Tsai-Wu failure criterion to see where it would fail.</p>
+    <div class="fea">
+      <figure><button data-full="img/acdt-cad.jpg" aria-label="Enlarge CAD model"><img src="img/acdt-cad.jpg" alt="CAD model of the square beam geometry"></button><figcaption>CAD model of the square beam geometry.</figcaption></figure>
+      <figure><button data-full="img/acdt-fea-mesh.jpg" aria-label="Enlarge virtual layup"><img src="img/acdt-fea-mesh.jpg" alt="Virtual layup of the composite beam model with fiber directions"></button><figcaption>Virtual layup showing ply fiber directions.</figcaption></figure>
+    </div>
+    <div class="strip" style="display:grid;gap:14px;margin-top:16px">
+      <figure><button data-full="img/acdt-tsaiwu.jpg" aria-label="Enlarge Tsai-Wu plot"><img src="img/acdt-tsaiwu.jpg" alt="Tsai-Wu failure probability along the beam"></button><figcaption>Probability of failure (Tsai-Wu): highest under the loading point.</figcaption></figure>
+      <figure><button data-full="img/acdt-vonmises.jpg" aria-label="Enlarge von Mises plot"><img src="img/acdt-vonmises.jpg" alt="Von Mises stress along the beam, red high and blue low"></button><figcaption>Local von Mises stress (red high, blue low): concentrations at the supports, which tapering reinforces.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Tapered beat arched</h2>
+    <p class="intro">Both glass-fiber designs, tested in 3-point bending.</p>
+    <div class="vs">
+      <div class="d win">
+        <div class="n">6,887 lbf</div>
+        <div class="lbl">Tapered beam · 1,192.6 g · 27 in long</div>
+        <p>Tapering reinforced the high-stress regions near the supports and cut local strain. It was also faster to build with fewer defects, and later builds came out more consistent.</p>
+      </div>
+      <div class="d">
+        <div class="n">2,499 lbf</div>
+        <div class="lbl">Arched beam · 946.5 g · 28 in long</div>
+        <p>It looked promising in simulation but failed early from delamination and resin-starved regions. The lesson: resin flow and compaction during infusion matter as much as the geometry.</p>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure><button data-full="img/acdt-after.jpg" aria-label="Enlarge beam after test"><img src="img/acdt-after.jpg" alt="Tapered beam after 3-point bending test, buckled at center"></button><figcaption>The tapered beam after testing.</figcaption></figure>
+      <figure><button data-full="img/acdt-closeup.jpg" aria-label="Enlarge failure close-up"><img src="img/acdt-closeup.jpg" alt="Close-up of the beam failure point"></button><figcaption>Close-up of the failure point.</figcaption></figure>
+      
+    </div>
+    <div class="callout"><p><b>What I took away:</b> manufacturing quality, fiber orientation, geometry and analysis all have to work together. A design that wins in FEA can still lose on the test stand if the layup isn't right.</p></div>
+    
+    <ul class="tags"><li>Carbon fiber</li><li>Glass fiber</li><li>Hand layup</li><li>Vacuum infusion</li><li>FEA (Tsai-Wu)</li><li>3-point bending</li></ul>
+  </section>
+  <div class="nextprev"><a href="#monte-carlo">← Spacecraft Reliability</a><a href="#propulsion-lab">Liquid Propulsion Lab →</a></div>
+</div></article>
+</div>
+
+<!-- ================= VIEW: PROPULSION LAB (LPL) ================= -->
+<div class="view" data-view="propulsion-lab" hidden>
+<style>
+.flowpath{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:f}
+@media(max-width:900px){.flowpath{grid-template-columns:minmax(0,1fr)}}
+.flowpath li{position:relative;margin:0;padding:16px 16px 16px;background:var(--panel);border:1px solid var(--line);counter-increment:f;font-size:14.5px;line-height:1.45}
+.flowpath li+li{border-left:0}
+@media(max-width:900px){.flowpath li+li{border-left:1px solid var(--line);border-top:0}}
+.flowpath li::before{content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--card);color:#fff;font-weight:700;font-size:14px;margin-bottom:8px}
+.flowpath li b{display:block;font-size:15.5px;margin-bottom:3px}
+.flowpath code{font:600 13px/1 ui-monospace,Menlo,monospace;background:color-mix(in srgb,var(--card) 12%,transparent);padding:2px 5px;border-radius:3px;white-space:nowrap}
+.rblock{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);padding-top:30px;margin-top:40px;border-top:3px solid var(--ink)}
+@media(max-width:820px){.rblock{grid-template-columns:minmax(0,1fr)}}
+.rblock .when{color:var(--mute);font-size:15px;margin:8px 0 0}
+.rblock h2{font-size:clamp(28px,3.4vw,40px)}
+.rblock .badge{display:inline-block;background:var(--gold);color:#1c1716;font-weight:700;font-size:13px;padding:3px 9px;border-radius:3px;margin-bottom:10px}
+.rblock ul{padding-left:20px;margin:0 0 1em}.rblock li{margin-bottom:8px}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:18px}
+.story div{border:1px solid var(--line);border-top:5px solid var(--card);border-radius:0 0 6px 6px;padding:16px 18px;background:var(--bg)}
+.story h3{font-size:19px;margin-bottom:8px}
+.story p{font-size:15.5px;margin:0}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:14px}
+.terms div{background:var(--panel);border-radius:6px;padding:12px 14px;font-size:14.5px}
+.terms b{display:block;font-size:15.5px;margin-bottom:2px}
+</style>
+<header class="photohero">
+  <img src="img/hotfire.jpg" alt="Hot-fire test at the USC Liquid Propulsion Laboratory test site" style="object-position:62% 55%">
+  <div class="t"><div class="wrap">
+    <span class="chip">Experience · Sept 2026 – present</span>
+    <h1>USC Liquid Propulsion Laboratory</h1><p style="font-size:18px;color:#f3e9e4;margin:10px 0 0">Fluid systems, cold-flow testing and hot-fire operations</p>
+    <div class="huge" style="font-size:clamp(52px,8.5vw,108px)">900<small>psig</small></div>
+    <p>Top of the 100–900 psig cold-flow valve tests I run independently as a Qualified Flow Lead.</p>
+  </div></div>
+</header>
+
+<article class="band sheet"><div class="wrap">
+  <div class="kpis" style="margin-top:0">
+    <div><b>20+</b><span>propulsion cold-flow sessions completed</span></div>
+    <div><b>1st semester</b><span>from no P&amp;ID or DAQ experience to Qualified Flow Lead</span></div>
+    <div><b>3</b><span>peers I trained in P&amp;IDs, DAQ and C<sub>v</sub> analysis</span></div>
+    <div><b>2 engines</b><span>supported on the pad: Prometheus igniter and Nomad</span></div>
+  </div>
+
+  <div class="journey"><h3>Timeline</h3><ol><li class="done"><b>Sept 2026</b><strong>Joined LPL</strong>Fluid Systems Engineer on the Water Flow Test Stand, with no prior P&amp;ID or DAQ experience.</li><li class="done"><b>Fall 2026</b><strong>Qualified Flow Lead</strong>Cleared to run 100–900 psig cold-flow tests independently.</li><li class="done"><b>Oct 2026</b><strong>Hot-fire Test Conductor</strong>On the pad for Prometheus; started the flowmeter project.</li><li class="done"><b>Nov 20, 2026</b><strong>Flowmeter CDR</strong>Presented the critical design review for integration.</li><li class="next"><b>Next</b><strong>Flowmeter integration</strong>Install, leak check and calibrate on the stand.</li></ol></div>
+
+  <div class="rblock" style="margin-top:0;border-top:0;padding-top:0">
+    <div>
+      <span class="badge">Qualified Flow Lead</span>
+      <h2>Fluid Systems Engineer, Water Flow Test Stand</h2>
+      <p class="when">Sept 2026 – present</p>
+      <p style="margin-top:14px">The Water Flow Test Stand (WFTS) characterizes valves and injectors by flowing water through them at high pressure and measuring their flow coefficient, C<sub>v</sub>. I run those tests from setup to safing.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Independently run high-pressure cold-flow valve tests from 100 to 900 psig.</li>
+        <li>Lead test operations end to end: safety verification, pressurization, valve actuation, DAQ monitoring and post-test procedures.</li>
+        <li>Configure test assemblies and prepare engines and hardware with 80–120 psig GN₂ purging and ultrasonic cleaning.</li>
+        <li>Machine interchangeable injector plates with different orifice diameters for injector characterization and flow testing.</li>
+        <li>Train peers in P&amp;ID interpretation, fluid-system instrumentation, DAQ control and C<sub>v</sub> analysis.</li>
+      </ul>
+      <ul class="tags"><li>P&amp;IDs</li><li>DAQ</li><li>Instrumentation</li><li>Pneumatics</li><li>Test procedures</li><li>Machining</li></ul>
+    </div>
+  </div>
+
+  <section class="sec">
+    <h2>How a flow test runs</h2>
+    <p class="intro">Water is pushed by compressed nitrogen, so even a "water" test stores a lot of energy. Procedure and communication matter.</p>
+    <ol class="flowpath">
+      <li><b>Fill</b>Water is pumped into tank <code>WT-202</code>.</li>
+      <li><b>Pressurize</b>Regulated GN₂ pressurizes the tank and keeps replenishing gas as water leaves.</li>
+      <li><b>Actuate</b>Valve <code>PBV-402</code> opens and water flows through the test article.</li>
+      <li><b>Measure</b><code>PT-401</code>/<code>PT-402</code> read pressure across it; load cells track water mass.</li>
+      <li><b>Analyze</b>Flow rate and pressure drop give C<sub>v</sub>. Then vent, safe and export data.</li>
+    </ol>
+    <div class="cols" style="margin-top:22px;align-items:center">
+      <div>
+        <h3>The gap I found</h3>
+        <p>Tank pressure drops during a short test, so flow rate changes from start to finish. Our analysis only computed an average flow and C<sub>v</sub> from the load cells, with per-run flow uncertainty around ±100%. That led to my <a href="#flowmeter">ultrasonic flowmeter integration project</a>, which adds real-time flow measurement.</p>
+        <a class="btn solid" href="#flowmeter" style="margin-top:4px">See the flowmeter project →</a>
+      </div>
+      <figure><button data-full="img/pid.jpg" aria-label="Enlarge WFTS P&amp;ID"><img src="img/pid.jpg" alt="Water Flow Test Stand P&amp;ID" style="max-height:420px;margin:auto"></button><figcaption>WFTS piping and instrumentation diagram.</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="rblock">
+    <div>
+      <span class="badge">Test Conductor</span>
+      <h2>Hot-Fire Test Conductor, propulsion hardware and tooling</h2>
+      <p class="when">Oct 2026 – present</p>
+      <p style="margin-top:14px">On hot-fire days I'm on the pad and on the comms loop: setting up hardware, checking for leaks, pressurizing the system and monitoring the sequence.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Hands-on, on-pad hardware setup and leak checks for <b>Prometheus</b>, an augmented spark torch igniter.</li>
+        <li>Conduct GOX and GN₂ system pressurization; oversee ignition sequencing, test monitoring and control operations while coordinating with the DAQ operator.</li>
+        <li>Assembled and installed swaged tubing lines and high-pressure fluid connections for <b>Nomad</b>, a copper heat-sink rocket engine.</li>
+      </ul>
+      <ul class="tags"><li>Hot-fire testing</li><li>GOX / GN₂</li><li>Swaged tubing</li><li>Leak checks</li><li>Hardware integration</li></ul>
+    </div>
+  </div>
+
+  <section class="sec">
+    <h2>What I've learned on the stand</h2>
+    <div class="story">
+      <div><h3>Learning fast</h3><p>I joined with no P&amp;ID, DAQ or high-pressure experience. I studied the system architecture, learned from experienced members and practiced operations until I earned Flow Lead in my first semester. Confidence comes from preparation, repetition and knowing when to ask.</p></div>
+      <div><h3>Ownership on the pad</h3><p>Hot-fire work is safety-critical. Clear callouts and following the procedure exactly matter more than speed. Owning a test means preparing thoroughly, staying accountable and trusting the team.</p></div>
+      <div><h3>Thinking about the fluid</h3><p>Fast valve closures can cause water hammer, low local pressure can cavitate and erode parts, and check valves keep flow from reversing. Knowing these hazards shapes how I sequence a test.</p></div>
+    </div>
+  </section>
+  <div class="nextprev"><a href="#composites">← Composites Fellowship</a><a href="#ewb">Engineers Without Borders →</a></div>
+</div></article>
+</div>
+
+
+
+<!-- ================= VIEW: ENGINEERS WITHOUT BORDERS ================= -->
+<div class="view" data-view="ewb" hidden>
+<style>
+.ewbhero{background:var(--card);color:#fff;overflow:hidden}
+.ewbhero .chip{display:inline-block;background:#1a1514;color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:3px;margin-bottom:12px}
+.ewbhero h1{font-size:clamp(32px,4.6vw,56px);color:#fff;max-width:18ch}
+.ewbhero .roles{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.ewbhero .roles li{background:var(--gold);color:#1c1716;font-weight:700;font-size:14.5px;padding:6px 12px;border-radius:3px;margin:0}
+.line{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:clamp(30px,4vw,48px);padding-top:0}
+.line::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:3px;background:rgba(255,255,255,.4)}
+.stop{position:relative;padding-top:40px}
+.stop::before{content:"";position:absolute;top:3px;left:4px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px var(--card);box-sizing:border-box}
+.stop.me::before{background:var(--gold);width:25px;height:25px;top:0;left:1px;box-shadow:0 0 0 4px var(--card),0 0 0 7px #fff}
+.stop b{display:block;font-family:var(--disp);font-weight:700;font-size:clamp(18px,2vw,24px);line-height:1.1}
+.stop span{display:block;font-size:14px;color:#fbe9e6;margin-top:6px;line-height:1.35;max-width:22ch}
+.stop.me span{color:var(--gold);font-weight:700}
+@media(max-width:760px){.line{grid-template-columns:minmax(0,1fr);gap:18px;padding:0 0 0 40px}.line::before{left:12px;right:auto;top:8px;bottom:8px;width:3px;height:auto}.stop{padding-top:0}.stop::before{left:-36px}.stop.me::before{left:-39px;top:-2px}}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;background:#1a1514;color:#f3ece9;border-radius:8px;padding:clamp(22px,3.5vw,44px);margin-top:40px}
+@media(max-width:820px){.feature{grid-template-columns:minmax(0,1fr)}}
+.feature .badge{display:inline-block;background:var(--gold);color:#1c1716;font-weight:700;font-size:13px;padding:3px 9px;border-radius:3px;margin-bottom:10px}
+.feature h2{color:#fff;font-size:clamp(28px,3.4vw,40px)}
+.feature p{color:#e8deda}
+.feature .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.feature .nums div{border-top:2px solid #4a3d3a;padding-top:10px}
+.feature .nums b{display:block;font-family:var(--disp);font-weight:700;font-size:clamp(36px,4.4vw,54px);line-height:1;color:var(--gold);white-space:nowrap}
+.feature .nums span{font-size:14px;color:#c9bcb7}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}}
+.pc{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.pc .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+.pc .top b{font-family:var(--disp);font-weight:700;font-size:22px}
+.pc .tag{font-size:13px;font-weight:700;padding:3px 9px;border-radius:3px;background:var(--line);color:var(--ink);white-space:nowrap}
+.pc.mine{border:2px solid var(--card)}
+.pc.mine .top{background:var(--card);color:#fff;border-bottom:0}
+.pc.mine .tag{background:var(--gold);color:#1c1716}
+.pc .body{padding:16px 18px 18px}
+.pc .body p{font-size:15.5px}
+.pc .body ul{padding-left:20px;margin:0}.pc .body li{margin-bottom:6px;font-size:15.5px}
+.pc.wide{grid-column:1/-1}
+.small{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:18px}
+.small .pc .body p{font-size:15px;margin:0}
+.pj{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:22px;background:var(--bg)}
+.pj.mine{border:2px solid var(--card)}
+.pjh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;flex-wrap:wrap;padding:18px 22px;background:var(--panel);border-bottom:1px solid var(--line)}
+.pj.mine .pjh{background:var(--card);color:#fff;border-bottom:0}
+.pjh .ctry{display:block;font-size:14px;font-weight:700;color:var(--card);margin-bottom:4px}
+.pj.mine .pjh .ctry{color:var(--gold)}
+.pjh h3{font-size:clamp(22px,2.4vw,28px)}
+.pjh .tag,.pc .top .tag{font-size:13px;font-weight:700;padding:4px 10px;border-radius:3px;background:var(--line);color:var(--ink);white-space:nowrap}
+.pj.mine .pjh .tag{background:var(--gold);color:#1c1716}
+.pjb{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);padding:20px 22px 22px;align-items:start}
+.pjb.single{display:block}
+@media(max-width:820px){.pjb{grid-template-columns:minmax(0,1fr)}}
+.pjb h4{font-size:17px;margin:18px 0 6px;font-family:var(--disp)}
+.pjb ul{padding-left:20px;margin:0}.pjb li{margin-bottom:5px;font-size:15.5px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.facts div{border-top:3px solid var(--card);padding-top:8px}
+.facts b{display:block;font-family:var(--disp);font-weight:700;font-size:clamp(20px,2.2vw,26px);line-height:1.05;color:var(--card)}
+:root[data-theme=dark] .facts b{color:#ff7a6e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .facts b{color:#ff7a6e}}
+.facts span{font-size:13.5px;color:var(--mute)}
+ul.checks{list-style:none;padding:0}
+ul.checks li{position:relative;padding-left:26px}
+ul.checks li::before{content:"";position:absolute;left:2px;top:.35em;width:14px;height:8px;border-left:3px solid var(--card);border-bottom:3px solid var(--card);transform:rotate(-45deg)}
+.pjb ul.checks li{font-size:15px}
+.tl{background:var(--panel);border-radius:8px;padding:18px 20px}
+.tl ol{list-style:none;padding:0 0 0 22px;margin:12px 0 0;border-left:3px solid var(--line)}
+.tl li{position:relative;margin:0 0 14px;font-size:14.5px;line-height:1.4}
+.tl li::before{content:"";position:absolute;left:-31px;top:3px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--mute)}
+.tl li.done::before{background:var(--card);border-color:var(--card)}
+.tl li.goal::before{background:var(--gold);border-color:var(--gold);width:19px;height:19px;left:-33px;top:1px}
+.tl li b{display:block;font-size:15px}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pics.one{grid-template-columns:minmax(0,1fr)}
+.pics figure button{aspect-ratio:4/3}
+.pics.one figure button{aspect-ratio:auto}
+.pics img{object-fit:cover}
+.pics.one img{object-fit:contain}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:520px){.two,.facts{grid-template-columns:minmax(0,1fr)}}
+.teapot .top{padding:18px 22px}
+.teapot .top b{font-size:clamp(22px,2.4vw,28px)}
+.tp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:760px){.tp{grid-template-columns:minmax(0,1fr)}}
+.tp h4{font-size:17px;margin:18px 0 6px;font-family:var(--disp)}
+.teapot .hbars .row{grid-template-columns:8.5em minmax(0,1fr) 5.4em}
+</style>
+<header class="band ewbhero"><div class="wrap">
+  <span class="chip">Leadership · Engineers Without Borders USC</span>
+  <h1>Engineers Without Borders at USC</h1>
+  <ul class="roles"><li>Co-President</li><li>First-Year Rep, 2025–26</li><li>Founder, Mexico project</li><li>Lead, Uganda project</li><li>West Coast Regional Conference organizer</li></ul>
+  <div class="line" aria-label="Chapter project sites">
+    <div class="stop"><b>Los Angeles</b><span>Teapot Gardens</span></div>
+    <div class="stop me"><b>Mexico</b><span>House building · founded by me</span></div>
+    <div class="stop"><b>Guatemala</b><span>Water distribution</span></div>
+    <div class="stop"><b>Bolivia</b><span>School water access</span></div>
+    <div class="stop me"><b>Uganda</b><span>Health clinic · led by me</span></div>
+  </div>
+</div></header>
+
+<article class="band sheet"><div class="wrap">
+  <div class="kpis" style="margin-top:0">
+    <div><b>96</b><span>chapter members I co-lead</span></div>
+    <div><b>$25K+</b><span>in yearly project budgets I steward</span></div>
+    <div><b>110+</b><span>attendees at the regional conference I organized</span></div>
+    <div><b>7,000+</b><span>residents served by the Uganda clinic I lead</span></div>
+  </div>
+
+  <div class="journey"><h3>Timeline</h3><ol><li class="done"><b>Sept 2025</b><strong>First-Year Representative</strong>Joined EWB-USC; wrote the weekly newsletter and helped run chapter events.</li><li class="done"><b>May 2026</b><strong>Co-President</strong>Elected to co-lead the 96-member chapter.</li><li class="done"><b>Sept 2026</b><strong>Teapot Gardens with UCLA</strong>Joint design work on the LA water system.</li><li class="done"><b>Oct 2026</b><strong>Regional conference and Mexico</strong>Hosted the West Coast conference on Oct 17; founded the Mexico project.</li><li class="next"><b>Mar 2027</b><strong>First Tijuana build</strong>Up to 50 students building homes with Esperanza.</li></ol></div>
+
+  <div class="rblock" style="margin-top:0;border-top:0;padding-top:0">
+    <div>
+      <span class="badge">May 2026 – present</span>
+      <h2>Co-President</h2>
+      <p style="margin-top:14px">I co-lead a 96-member chapter running technical projects in Los Angeles, Mexico, Guatemala, Bolivia and Uganda, from strategy and budgets to who joins each team.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Drive strategic planning across four domestic and international technical projects.</li>
+        <li>Steward $25K+ in annual project budgets, coordinating with project teams and community partners.</li>
+        <li>Run competitive recruiting through panel interviews and candidate evaluations for technical teams and chapter leadership.</li>
+        <li>Led the search for our next international project as Uganda nears completion. We compared a Panama solar project and an Ecuador water project on cost, travel feasibility and member development, and chose Panama solar, now pending EWB-USA approval.</li>
+      </ul>
+      <div class="callout" style="margin-top:6px"><p><b>Lesson:</b> leadership means balancing competing requirements, like cost, access and member growth, not winning one argument.</p></div>
+    </div>
+  </div>
+
+
+  <div class="rblock">
+    <div>
+      <span class="badge">Sept 2025 – May 2026</span>
+      <h2>First-Year Representative</h2>
+      <p style="margin-top:14px">My first role in the chapter, as a freshman, and the reason I ran for co-president.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Wrote every weekly chapter newsletter, keeping members up to date on meetings, projects, socials and opportunities.</li>
+        <li>Helped coordinate chapter activities and events.</li>
+        <li>Represented first-year members and helped bring new engineers into the chapter.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feature">
+    <div>
+      <span class="badge">Organizer · 2026</span>
+      <h2>EWB-USA West Coast Regional Conference</h2>
+      <p style="margin-top:14px">On October 17, 2026, USC hosted the EWB-USA West Coast Regional Conference for the first time. I organized it, bringing together chapters from across the West Coast with speakers, sponsors and student engineers.</p>
+      <p>Two weeks before the event, I discovered that mandatory university approvals were still incomplete. I took ownership of requirements I'd never handled before (facilities, parking, fire safety and security), got every approval in place, and we hosted the conference on schedule.</p>
+      <p style="margin:0;color:#fff"><b>What I'd do again:</b> own the unfamiliar problem right away, then delegate and communicate earlier.</p>
+    </div>
+    <div class="nums">
+      <div><b>110+</b><span>attendees</span></div>
+      <div><b>20</b><span>speakers</span></div>
+      <div><b>$10K</b><span>event budget</span></div>
+      <div><b>2 weeks</b><span>to clear every approval</span></div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <h2>Projects</h2>
+    <p class="intro">Five communities, three continents. I founded the Mexico project and lead Uganda, and as co-president I oversee all of them.</p>
+
+    <div class="pj mine">
+      <div class="pjh"><div><span class="ctry">Mexico · Tijuana</span><h3>House-building with Esperanza International</h3></div><span class="tag">Founder · Oct 2026</span></div>
+      <div class="pjb">
+        <div>
+          <p>I started this project from nothing. I set up a partnership with <b>Esperanza International</b> so USC students can help families in Tijuana build their own homes, side by side with the community.</p>
+          <div class="facts">
+            <div><b>Mar 5–7, 2027</b><span>first build trip</span></div>
+            <div><b>Up to 50</b><span>student travelers</span></div>
+            <div><b>2nd trip</b><span>planned for April, possibly with SDSU</span></div>
+          </div>
+          <h4>Making an international trip possible</h4>
+          <p style="font-size:15px">A border-crossing trip with 50 students takes a lot of approvals. I opened the process with USC's study-abroad office and our faculty advisor, and built the plan that gets every traveler cleared:</p>
+          <ul class="checks">
+            <li>Study-abroad approval and the group travel portal</li>
+            <li>Travel roster and a risk assessment and contingency plan for USC Global Initiatives</li>
+            <li>Travel health insurance (required by Esperanza) and Viterbi liability and transportation waivers</li>
+            <li>Passport and re-entry checks, including guidance for international students</li>
+            <li>Approved lodging, drivers with Mexico-valid insurance, and a mandatory pre-trip safety orientation</li>
+          </ul>
+        </div>
+        <div class="tl" aria-label="Mexico trip timeline">
+          <h4 style="margin-top:0">Road to the first build</h4>
+          <ol>
+            <li class="done"><b>Oct 2026</b>Project founded; partnership with Esperanza International</li>
+            <li class="done"><b>Nov 2026</b>USC approval process opened; sign-ups and selection criteria set</li>
+            <li><b>Dec 2, 2026</b>Participant commitments due; headcount to Esperanza</li>
+            <li><b>Jan 22, 2027</b>Travel roster and risk plan submitted</li>
+            <li><b>Feb 2027</b>Carpools, lodging, waivers and safety orientation</li>
+            <li class="goal"><b>Mar 5–7, 2027</b>First house build in Tijuana</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="pj mine">
+      <div class="pjh"><div><span class="ctry">Uganda · Ibuga</span><h3>Ibuga Health Clinic</h3></div><span class="tag">Project lead</span></div>
+      <div class="pjb">
+        <div>
+          <p>We're making the Ibuga Health Clinic more functional and accessible for the more than <b>7,000 residents</b> it serves. The project is fully funded and built remotely: I lead our team from USC, working with Ugandan engineers and contractors on the ground.</p>
+          <div class="facts">
+            <div><b>7,000+</b><span>residents served</span></div>
+            <div><b>100%</b><span>funded</span></div>
+            <div><b>Remote</b><span>implementation</span></div>
+          </div>
+          <h4>Now: a patient waiting shade structure</h4>
+          <p style="font-size:15px">Patients currently wait outside in the sun. The current phase adds a covered waiting structure, now in building prep and final design approvals. Our team reviews every contractor submittal and sees the project through construction:</p>
+          <ul class="checks">
+            <li>Bill of quantities</li><li>Means and methods</li><li>Calculations and specs</li><li>CAD drawings</li>
+          </ul>
+          <h4>Earlier: an accessible entrance</h4>
+          <p style="font-size:15px;margin:0">I designed a wheelchair-accessible ramp in Autodesk Fusion, fitting it to the clinic's existing geometry, rise and run, and accessibility limits.</p>
+        </div>
+        <div class="pics">
+          <figure><button data-full="img/ewb-uganda-clinic1.jpg" aria-label="Enlarge clinic photo"><img src="img/ewb-uganda-clinic1.jpg" alt="Patients waiting outside the Ibuga Health Clinic"></button><figcaption>Patients waiting outside today.</figcaption></figure>
+          <figure><button data-full="img/ewb-uganda-dwg.jpg" aria-label="Enlarge structural model"><img src="img/ewb-uganda-dwg.jpg" alt="Structural frame model of the shade structure" style="background:#fff"></button><figcaption>Structural model of the shade structure.</figcaption></figure>
+          <figure><button data-full="img/ewb-uganda-clinic2.jpg" aria-label="Enlarge site prep photo"><img src="img/ewb-uganda-clinic2.jpg" alt="Site preparation along the clinic building"></button><figcaption>Building prep along the clinic.</figcaption></figure>
+          <figure><button data-full="img/ewb-uganda-meeting.jpg" aria-label="Enlarge community meeting photo"><img src="img/ewb-uganda-meeting.jpg" alt="Community meeting under a tree in Ibuga"></button><figcaption>Community meeting in Ibuga.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="pc wide teapot pj" style="margin-top:22px">
+      <div class="top"><b>Los Angeles · Teapot Gardens</b><span class="tag">Domestic · with EWB UCLA</span></div>
+      <div class="body">
+        <div class="tp">
+          <div>
+            <p>A water capture and reuse system for Teapot Gardens, a modern California paradise garden in LA, designed together with EWB's UCLA chapter. Roof runoff is stored in ferrocement tanks and an earthen stage, then fed by gravity to the garden beds, a waterfall feature and a seasonal pond.</p>
+            <h4>Sizing the storage</h4>
+            <p style="font-size:15px">We modeled cumulative roof runoff minus garden water demand month by month for El Niño, La Niña and average years. The biggest surplus to hold, about <b>419 ft³ in March of an El Niño year</b>, sets the storage target.</p>
+            <div class="hbars" aria-label="Storage volume by feature">
+              <div class="row"><span>Needed (peak)</span><span class="bar"><i style="width:90.3%;background:var(--ink)"></i></span><span class="v">3,136 gal</span></div>
+              <div class="row best"><span>Earthen stage</span><span class="bar"><i style="width:43.1%"></i></span><span class="v">1,496 gal</span></div>
+              <div class="row best"><span>Central tank</span><span class="bar"><i style="width:41.4%"></i></span><span class="v">1,439 gal</span></div>
+              <div class="row"><span>Waterfall tank</span><span class="bar"><i style="width:15.5%"></i></span><span class="v">538 gal</span></div>
+              <div class="row" style="font-weight:700"><span>Total designed</span><span class="bar"><i style="width:100%;background:#1d7a3a"></i></span><span class="v">3,473 gal</span></div>
+            </div>
+            <h4>Design calls</h4>
+            <ul>
+              <li>Recommended <b>not</b> plumbing the waterfall tank into the main system: fewer moving parts, easier maintenance and a cleaner look. Adopted UCLA's hose-connection idea instead.</li>
+              <li>Garden beds sloped 0.5% so water never stands, with stage overflow routed to French drains or the pond.</li>
+              <li>Dig the stage in for gravity-fed flow, and plan for the teahouse roof as an added supply.</li>
+            </ul>
+          </div>
+          <div class="pics one">
+          <figure><button data-full="img/teapot-plan.jpg" aria-label="Enlarge Teapot Gardens water plan"><img src="img/teapot-plan.jpg" alt="Teapot Gardens site plan with red arrows showing water connections between tanks, beds, waterfall and stage"></button><figcaption>Site plan with the proposed water connections (red) between the central ferrocement tank, beds, waterfall and earthen stage.</figcaption></figure>
+          <figure><button data-full="img/ewb-teapot-site.jpg" aria-label="Enlarge Teapot Gardens site photo"><img src="img/ewb-teapot-site.jpg" alt="The Teapot Gardens site in Los Angeles during a site visit"></button><figcaption>The garden site during a visit.</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pj">
+      <div class="pjh"><div><span class="ctry">Guatemala · Vicampanavitz</span><h3>Year-round water for every household</h3></div><span class="tag">Chapter project</span></div>
+      <div class="pjb">
+        <div>
+          <p>Expanding the community's water distribution system so every household has water all year, including the dry season.</p>
+          <div class="two">
+            <div><h4>Design and analysis</h4><ul><li>Water quality analysis</li><li>Hydraulic calculations</li><li>Tank sizing</li><li>Springbox, pipeline and tank CAD</li></ul></div>
+            <div><h4>Planning and evaluation</h4><ul><li>Alternatives analysis</li><li>Operations and maintenance plan</li><li>Community and climate impact</li><li>Construction work breakdown</li></ul></div>
+          </div>
+        </div>
+        <div class="pics one">
+          <figure><button data-full="img/ewb-guatemala.jpg" aria-label="Enlarge Guatemala photos"><img src="img/ewb-guatemala.jpg" alt="Collage of the Guatemala assessment trip: community meals, meetings, surveying and the existing tank"></button><figcaption>Assessment trip: surveying, community meetings and the existing tank.</figcaption></figure>
+          <figure><button data-full="img/ewb-guatemala-tech.jpg" aria-label="Enlarge Guatemala technical work"><img src="img/ewb-guatemala-tech.jpg" alt="Terrain map, water testing, tank and springbox drawings"></button><figcaption>Terrain mapping, water testing and tank and springbox design (drawings by University of Wisconsin–Milwaukee).</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="pj">
+      <div class="pjh"><div><span class="ctry">Bolivia · Yanani</span><h3>Clean, reliable water for the school</h3></div><span class="tag">Chapter project</span></div>
+      <div class="pjb">
+        <div>
+          <p>Improving access to clean, reliable water for the community of Yanani, with a focus on making sure children at the local school have water.</p>
+          <p style="font-size:15px">The team has worked on site with community members on concrete water structures and holds a signed agreement with the community and school confirming the partnership.</p>
+        </div>
+        <div class="pics one">
+          <figure><button data-full="img/ewb-bolivia.jpg" aria-label="Enlarge Bolivia photos"><img src="img/ewb-bolivia.jpg" alt="Collage of the Bolivia project: concrete water structures, community partners, the team and the signed agreement"></button><figcaption>On site in Yanani with community partners.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="pj" style="border-style:dashed">
+      <div class="pjh"><div><span class="ctry">Panama</span><h3>Solar power, our next international project</h3></div><span class="tag">Proposed</span></div>
+      <div class="pjb single"><p style="margin:0">As Uganda nears completion, we compared a Panama solar project and an Ecuador water project on cost, travel feasibility and member development. Panama solar won and is pending EWB-USA approval.</p></div>
+    </div>
+    <p style="font-size:14px;color:var(--mute);margin-top:18px">The chapter's past projects include school latrines in Malawi, a water purification and distribution system in Honduras, and a windmill pump and irrigation system in Kenya.</p>
+  </section>
+
+
+  <section class="sec">
+    <div class="cols">
+      <div>
+        <h3>Where it started</h3>
+        <p>In 2024 I helped fundraise for and build an elementary school in Kenya. Seeing something we built become part of a community is what made me want to be an engineer, and EWB is how I keep doing that work.</p>
+      </div>
+      <div>
+        <h3>Also: a new study-abroad path</h3>
+        <p>No study-abroad route existed for USC astronautical engineering students, so I built one with the University of Cape Town (2025–26). Through advocacy and coordination across departments, I got the program formally recognized and now advise future ASTE students.</p>
+      </div>
+    </div>
+  </section>
+  <div class="nextprev"><a href="#propulsion-lab">← Liquid Propulsion Lab</a><a href="#home">Home →</a></div>
+</div></article>
+</div>
+
+
+<!-- ============ CONTACT / FOOTER ============ -->
+<style>
+.contact{background:var(--card);color:#fff}
+.contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.contact h2{color:#fff;max-width:16ch}
+.contact p{color:#fbe9e6;margin:14px 0 0}
+.contact .links{display:flex;flex-wrap:wrap;gap:10px}
+.contact .addr{font-size:15px;margin-top:10px;color:#fbe9e6}
+.foot{background:#7a0000;color:#f3d6d2;font-size:13.5px;padding:14px max(5vw,16px)}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Let's talk co-ops, internships or anything that flies</h2>
+    <p>Seeking Spring and Fall 2027 co-ops and a Summer 2027 internship in propulsion, test engineering and fluid systems.</p>
+  </div>
+  <div>
+    <div class="links">
+      <a class="btn solid" href="mailto:lgclemen@usc.edu">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/lilliangclements">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/lillyclements">GitHub</a>
+    </div>
+    <div class="addr">lgclemen@usc.edu</div>
+  </div>
+</div></section>
+<footer class="foot"><div class="wrap">Lillian Clements · University of Southern California · Last updated December 2026</div></footer>
+
+<!-- ============ IMAGE VIEWER ============ -->
+<style>
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:94vh}
+dialog.lb::backdrop{background:rgba(10,8,8,.88)}
+dialog.lb img{max-height:86vh;width:auto;margin:auto;background:#fff;border-radius:4px}
+dialog.lb button{position:fixed;top:12px;right:12px;min-width:44px;min-height:44px;border:0;border-radius:4px;background:#fff;color:#1c1716;font:600 15px var(--body);cursor:pointer}
+dialog.lb p{color:#eee;font-size:14px;text-align:center;margin:10px auto 0}
+</style>
+<dialog class="lb" id="lb"><button type="button" id="lbx" aria-label="Close">Close</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+
+<script>
+{
+  const dots=(id,fail,seed)=>{
+    const svg=document.getElementById(id);if(!svg)return;
+    let x=seed;const r=()=>(x=x*16807%2147483647)/2147483647;
+    const idx=[...Array(1000).keys()];
+    for(let i=999;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+    const bad=new Set(idx.slice(0,fail));let h='';
+    for(let k=0;k<1000;k++){const c=k%40,rw=Math.floor(k/40);
+      h+=`<circle cx="${5+c*10}" cy="${5+rw*10}" r="${bad.has(k)?4.2:3.4}" fill="${bad.has(k)?'#ff5a4e':'#5b504d'}"/>`}
+    svg.innerHTML=h;
+  };
+  dots('d0',78,11);dots('d1',55,11);
+}
+{
+  const views=[...document.querySelectorAll('.view')],tabs=[...document.querySelectorAll('.tabs a')];
+  const names=views.map(v=>v.dataset.view);
+  const show=(first)=>{
+    const h=location.hash.slice(1);
+    let name=names.includes(h)?h:'home';
+    views.forEach(v=>v.hidden=v.dataset.view!==name);
+    tabs.forEach(t=>t.getAttribute('href')==='#'+name?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'));
+    const cur=tabs.find(t=>t.getAttribute('aria-current'));if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
+    if(names.includes(h)||h===''){if(!first)window.scrollTo(0,0)}
+    else{const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}
+    document.title=name==='home'?'Lillian Clements':(tabs.find(t=>t.getAttribute('href')==='#'+name)?.textContent+' · Lillian Clements');
+  };
+  window.addEventListener('hashchange',()=>show(false));show(true);
+
+  const lb=document.getElementById('lb'),img=document.getElementById('lbi'),cap=document.getElementById('lbc');
+  document.querySelectorAll('figure button[data-full]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const fig=b.closest('figure'),fc=fig.querySelector('figcaption'),src=b.querySelector('img');
+      img.src=b.dataset.full;img.alt=src?src.alt:'';cap.textContent=fc?fc.textContent:'';
+      try{lb.showModal()}catch(e){lb.setAttribute('open','')}
+    });
+  });
+  document.getElementById('lbx').addEventListener('click',()=>lb.close());
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+}
+</script>
+</body>
+</html>
