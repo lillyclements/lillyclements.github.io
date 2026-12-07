@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lillian Clements</title>
 <meta name="description" content="Lillian Clements, Astronautical Engineering at USC. Propulsion testing, fluid systems, composites and reliability modeling.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lillyclements.github.io/">
+<meta property="og:title" content="Lillian Clements | Astronautical Engineering, USC">
+<meta property="og:description" content="Propulsion testing, fluid systems and hardware integration. Projects from USC's Liquid Propulsion Laboratory, composites research and Engineers Without Borders.">
+<meta property="og:image" content="https://lillyclements.github.io/thumbnail.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lillyclements.github.io/thumbnail.jpg">
+<link rel="icon" href="headshot.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
@@ -36,6 +46,7 @@ img{max-width:100%;display:block}
 .nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:8px 14px;padding:0 max(5vw,16px)}
 .nav .me{font-family:var(--disp);font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap;padding:14px 0}
+.navavail{flex:none;font-size:13px;font-weight:700;text-decoration:none;background:var(--gold);color:#1c1716;padding:4px 10px;border-radius:999px;margin-left:10px;white-space:nowrap}
 .tabs{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:none;text-decoration:none;font-size:14.5px;font-weight:600;padding:0 10px;min-height:52px;display:flex;align-items:center;border-bottom:3px solid transparent;color:var(--mute)}
@@ -47,7 +58,7 @@ img{max-width:100%;display:block}
 .view[hidden]{display:none}
 </style>
 <nav class="nav" aria-label="Sections"><div class="wrap">
-  <a class="me" href="#home">Lillian Clements</a>
+  <a class="me" href="#home">Lillian Clements</a><a class="navavail" href="#contact">Available Jan 2027</a>
   <div class="tabs">
     <a href="#home">Home</a>
     <a href="#flowmeter">Flowmeter Integration</a>
@@ -66,6 +77,8 @@ img{max-width:100%;display:block}
 .hero img{width:100%;height:clamp(420px,52vw,620px);object-fit:cover;object-position:60% 55%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,7,.85) 0%,rgba(8,7,7,.55) 38%,rgba(8,7,7,0) 70%),linear-gradient(0deg,rgba(8,7,7,.5),rgba(8,7,7,0) 25%)}
 .hero .txt{position:absolute;z-index:2;top:0;left:0;right:0;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.hero .avail{display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:#1c1716;font-weight:700;font-size:15px;padding:7px 14px;border-radius:999px;margin-bottom:18px}
+.hero .avail i{width:9px;height:9px;border-radius:50%;background:#1d7a3a;box-shadow:0 0 0 3px rgba(29,122,58,.25)}
 .hero h1{font-size:clamp(44px,7.4vw,92px);font-family:var(--disp)}
 .hero .role{font-size:clamp(17px,1.8vw,21px);margin-top:14px;max-width:38ch;color:#f3e9e4}
 .hero .role strong{color:var(--gold);font-weight:700}
@@ -80,8 +93,9 @@ img{max-width:100%;display:block}
 <header class="hero" id="top">
   <img src="hotfire.jpg" alt="Hot-fire test at the USC Liquid Propulsion Laboratory test site, flame plume against desert mountains at dusk">
   <div class="txt"><div class="wrap">
+    <span class="avail"><i></i>Available from January 2027</span>
     <h1>Lillian<br>Clements</h1>
-    <p class="role">Astronautical Engineering at USC, seeking <strong>Spring and Fall 2027 co-ops and a Summer 2027 internship</strong>. I work in propulsion testing, fluid systems and hardware integration, from the design review to the test pad.</p>
+    <p class="role">Astronautical Engineering at USC. <strong>Available for a co&#8209;op starting January 2027</strong>, and for Summer and Fall 2027. I work in propulsion testing, fluid systems and hardware integration, from the design review to the test pad.</p>
     <div class="links">
       <a class="btn solid" href="#tabs-home">Explore my work</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/lilliangclements">LinkedIn</a>
@@ -135,7 +149,7 @@ img{max-width:100%;display:block}
     <a class="card" href="#composites"><div class="pic"><img src="acdt-test.jpg" alt="Composite beam in a 3-point bending test"><span class="kind">Project</span></div><div class="body"><h3>Composite bridge beams</h3><p>Led a fellowship team to a 6,887 lbf beam, 23% over the design goal.</p><span class="go">Open project →</span></div></a>
     <a class="card" href="#propulsion-lab"><div class="pic"><img src="hotfire.jpg" alt="LPL hot-fire test" style="object-position:62% 50%"><span class="kind">Experience</span></div><div class="body"><h3>USC Liquid Propulsion Lab</h3><p>Qualified Flow Lead on the Water Flow Test Stand and hot-fire Test Conductor.</p><span class="go">Open propulsion lab →</span></div></a>
     <a class="card" href="#ewb"><div class="pic tile"><b>5</b><span>project sites: LA, Mexico, Guatemala, Bolivia, Uganda</span><span class="kind">Leadership</span></div><div class="body"><h3>Engineers Without Borders</h3><p>Co-President, founder of the Mexico project, Uganda project lead and regional conference organizer.</p><span class="go">Open EWB →</span></div></a>
-    <a class="card" href="#contact"><div class="pic tile" style="background:#1a1514"><b style="font-size:clamp(34px,4vw,44px)">2027</b><span>Spring co-op · Summer internship · Fall co-op</span><span class="kind">Hire me</span></div><div class="body"><h3>Available in 2027</h3><p>Looking for Spring and Fall 2027 co-ops and a Summer 2027 internship in propulsion, test and fluid systems.</p><span class="go">Get in touch →</span></div></a>
+    <a class="card" href="#contact"><div class="pic tile" style="background:#1a1514"><b style="font-size:clamp(34px,4vw,46px)">Jan 2027</b><span>earliest co-op start · also Summer and Fall 2027</span><span class="kind">Hire me</span></div><div class="body"><h3>Available from January 2027</h3><p>Ready to start a co-op as early as January 2027, plus a Summer 2027 internship or Fall 2027 co-op.</p><span class="go">Get in touch →</span></div></a>
   </div>
 </div></section>
 
@@ -1083,8 +1097,8 @@ ul.checks li::before{content:"";position:absolute;left:2px;top:.35em;width:14px;
 </style>
 <section class="band contact" id="contact"><div class="wrap">
   <div>
-    <h2>Let's talk co-ops, internships or anything that flies</h2>
-    <p>Seeking Spring and Fall 2027 co-ops and a Summer 2027 internship in propulsion, test engineering and fluid systems.</p>
+    <h2>Available for a co&#8209;op as early as January 2027</h2>
+    <p>Also open to a Summer 2027 internship or Fall 2027 co-op in propulsion, test engineering and fluid systems. Let's talk.</p>
   </div>
   <div>
     <div class="links">
