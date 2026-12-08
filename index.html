@@ -666,6 +666,13 @@ td.n{white-space:nowrap}
 <!-- ================= VIEW: PROPULSION LAB (LPL) ================= -->
 <div class="view" data-view="propulsion-lab" hidden>
 <style>
+.padgal{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-template-rows:auto auto;gap:14px}
+.padgal figure.tall{grid-row:1/3}
+.padgal figure button{display:block;width:100%;height:100%;aspect-ratio:auto}
+.padgal figure{display:flex;flex-direction:column}
+.padgal figure button{flex:1;min-height:200px}
+.padgal img{object-fit:cover}
+@media(max-width:700px){.padgal{grid-template-columns:minmax(0,1fr)}.padgal figure.tall{grid-row:auto}.padgal figure button{min-height:240px}}
 .flowpath{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:f}
 @media(max-width:900px){.flowpath{grid-template-columns:minmax(0,1fr)}}
 .flowpath li{position:relative;margin:0;padding:16px 16px 16px;background:var(--panel);border:1px solid var(--line);counter-increment:f;font-size:14.5px;line-height:1.45}
@@ -765,6 +772,16 @@ td.n{white-space:nowrap}
   </div>
 
   <section class="sec">
+    <h2>On the pad</h2>
+    <p class="intro">Hot-fire day at the test site.</p>
+    <div class="padgal">
+      <figure class="tall"><button data-full="lpl-stand.jpg" aria-label="Enlarge test stand photo"><img src="lpl-stand.jpg" alt="LPL Balerion test stand with plumbing panel and instrumentation"></button><figcaption>The test stand, set up for a hot-fire.</figcaption></figure>
+      <figure><button data-full="lpl-feed.jpg" aria-label="Enlarge feed system photo"><img src="lpl-feed.jpg" alt="Nitrogen cylinders and the propellant feed system at the desert test site"></button><figcaption>Nitrogen pressurant bottles and the feed system.</figcaption></figure>
+      <figure><button data-full="lpl-igniter.jpg" aria-label="Enlarge plumbing close-up"><img src="lpl-igniter.jpg" alt="Close-up of stainless plumbing, pressure transducers and wiring at the engine mount"></button><figcaption>Plumbing, transducers and wiring at the engine mount.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
     <h2>What I've learned on the stand</h2>
     <div class="story">
       <div><h3>Learning fast</h3><p>I joined with no P&amp;ID, DAQ or high-pressure experience. I studied the system architecture, learned from experienced members and practiced operations until I earned Flow Lead in my first semester. Confidence comes from preparation, repetition and knowing when to ask.</p></div>
@@ -800,6 +817,8 @@ td.n{white-space:nowrap}
 .feature .badge{display:inline-block;background:var(--gold);color:#1c1716;font-weight:700;font-size:13px;padding:3px 9px;border-radius:3px;margin-bottom:10px}
 .feature h2{color:#fff;font-size:clamp(28px,3.4vw,40px)}
 .feature p{color:#e8deda}
+.feature .confpic{grid-column:1/-1;margin-top:6px}
+.feature .confpic button{border-color:#3a302e}
 .feature .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .feature .nums div{border-top:2px solid #4a3d3a;padding-top:10px}
 .feature .nums b{display:block;font-family:var(--disp);font-weight:700;font-size:clamp(36px,4.4vw,54px);line-height:1;color:var(--gold);white-space:nowrap}
@@ -934,6 +953,7 @@ ul.checks li::before{content:"";position:absolute;left:2px;top:.35em;width:14px;
       <div><b>20</b><span>speakers</span></div>
       <div><b>$10K</b><span>event budget</span></div>
       <div><b>2 weeks</b><span>to clear every approval</span></div>
+      <figure class="confpic"><button data-full="ewb-conference.jpg" aria-label="Enlarge conference photo"><img src="ewb-conference.jpg" alt="Lillian speaking at the EWB-USA West Coast Regional Conference as attendees raise their hands"></button><figcaption style="color:#c9bcb7">Opening the conference on October 17, 2026.</figcaption></figure>
     </div>
   </div>
 
